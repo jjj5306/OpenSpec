@@ -24,6 +24,7 @@ For workflow patterns and when to use each command, see [Workflows](workflows.md
 | `/opsx:continue` | Create the next artifact based on dependencies |
 | `/opsx:ff` | Fast-forward: create all planning artifacts at once |
 | `/opsx:verify` | Validate implementation matches artifacts |
+| `/opsx:harness` | Run project-local lint and harness delegates |
 | `/opsx:bulk-archive` | Archive multiple changes at once |
 | `/opsx:onboard` | Guided tutorial through the complete workflow |
 
@@ -380,6 +381,55 @@ AI:  Verifying add-dark-mode...
 - Warnings don't block archive but indicate potential issues
 - Good for reviewing AI's work before committing
 - Can reveal drift between artifacts and implementation
+
+---
+
+### `/opsx:harness`
+
+Run project-local verification delegates after `/opsx:verify` and before `/opsx:archive`.
+
+**Syntax:**
+```
+/opsx:harness [change-name]
+```
+
+**Arguments:**
+| Argument | Required | Description |
+|----------|----------|-------------|
+| `change-name` | No | Which change to run harness checks for (inferred from context if not provided) |
+
+**What it does:**
+- Loads OpenSpec change context with `openspec status` and `openspec instructions apply`
+- Checks for project-local `ct-linter` and `ct-harness` skills
+- Runs available delegates in order: `ct-linter`, then `ct-harness`
+- Skips missing delegates and reports which checks ran
+- Preserves each delegate's troubleshooting, cleanup, and reporting flow
+
+**Example:**
+```text
+You: /opsx:harness add-dark-mode
+
+AI:  Running harness for add-dark-mode...
+
+     Delegates:
+     ✓ ct-linter found
+     ✓ ct-harness found
+
+     ct-linter:
+     ✓ custom lint passed
+     ✓ PMD completed
+
+     ct-harness:
+     ✓ incremental build passed
+     ✓ JUnit tests passed
+
+     Ready for /opsx:archive.
+```
+
+**Tips:**
+- Use after `/opsx:verify` when your project provides local verification skills
+- Missing `ct-linter` or `ct-harness` skills are skipped
+- Delegate-reported blockers should be resolved before archiving
 
 ---
 

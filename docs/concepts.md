@@ -731,8 +731,14 @@ openspec/
 │   └───────┬────────┘                                                         │
 │           │                                                                  │
 │           ▼                                                                  │
+│   ┌────────────────┐                                                         │
+│   │  5. HARNESS    │  /opsx:harness (optional)                               │
+│   │     CHECKS     │  Run project-local lint and harness delegates           │
+│   └───────┬────────┘                                                         │
+│           │                                                                  │
+│           ▼                                                                  │
 │   ┌────────────────┐     ┌──────────────────────────────────────────────┐    │
-│   │  5. ARCHIVE    │────►│  Delta specs merge into main specs           │    │
+│   │  6. ARCHIVE    │────►│  Delta specs merge into main specs           │    │
 │   │     CHANGE     │     │  Change folder moves to archive/             │    │
 │   └────────────────┘     │  Specs are now the updated source of truth   │    │
 │                          └──────────────────────────────────────────────┘    │

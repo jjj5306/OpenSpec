@@ -70,6 +70,7 @@ Finally /opsx-apply to implement`;
       'archive',
       'bulk-archive',
       'verify',
+      'harness',
       'explore',
       'onboard',
     ];
