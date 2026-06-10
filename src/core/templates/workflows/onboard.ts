@@ -490,6 +490,7 @@ This same rhythm works for any size change—a small fix or a major feature.
  | \`/opsx:continue\` | Continue working on an existing change                   |
  | \`/opsx:ff\`       | Fast-forward: create all artifacts at once               |
  | \`/opsx:verify\`   | Verify implementation matches artifacts                  |
+ | \`/opsx:harness\`  | Run project-local lint and harness delegates             |
 
 ---
 
@@ -542,6 +543,7 @@ If the user says they just want to see the commands or skip the tutorial:
  | \`/opsx:continue <name>\` | Continue an existing change         |
  | \`/opsx:ff <name>\`       | Fast-forward: all artifacts at once |
  | \`/opsx:verify <name>\`   | Verify implementation               |
+ | \`/opsx:harness <name>\`  | Run project-local harness delegates |
 
 Try \`/opsx:propose\` to start your first change.
 \`\`\`

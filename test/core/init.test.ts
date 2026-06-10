@@ -108,6 +108,7 @@ describe('InitCommand', () => {
         'openspec-ff-change',
         'openspec-bulk-archive-change',
         'openspec-verify-change',
+        'openspec-harness',
       ];
 
       for (const skillName of nonCoreSkillNames) {
@@ -142,6 +143,7 @@ describe('InitCommand', () => {
         'opsx/ff.md',
         'opsx/bulk-archive.md',
         'opsx/verify.md',
+        'opsx/harness.md',
       ];
 
       for (const cmdName of nonCoreCommandNames) {

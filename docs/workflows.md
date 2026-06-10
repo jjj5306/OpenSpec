@@ -47,7 +47,7 @@ Typical flow:
 
 ### Expanded/Full Workflow (custom selection)
 
-If you want explicit scaffold-and-build commands (`/opsx:new`, `/opsx:continue`, `/opsx:ff`, `/opsx:verify`, `/opsx:bulk-archive`, `/opsx:onboard`), enable them with:
+If you want explicit scaffold-and-build commands (`/opsx:new`, `/opsx:continue`, `/opsx:ff`, `/opsx:verify`, `/opsx:harness`, `/opsx:bulk-archive`, `/opsx:onboard`), enable them with:
 
 ```bash
 openspec config profile
@@ -61,7 +61,7 @@ openspec update
 When you know what you want to build and just need to execute:
 
 ```text
-/opsx:new ──► /opsx:ff ──► /opsx:apply ──► /opsx:verify ──► /opsx:archive
+/opsx:new ──► /opsx:ff ──► /opsx:apply ──► /opsx:verify ──► /opsx:harness ──► /opsx:archive
 ```
 
 **Example conversation:**
@@ -225,10 +225,10 @@ Bulk archive detects when multiple changes touch the same specs and resolves con
 The recommended completion flow:
 
 ```text
-/opsx:apply ──► /opsx:verify ──► /opsx:archive
-                    │                 │
-              validates          prompts to sync
-              implementation     if needed
+/opsx:apply ──► /opsx:verify ──► /opsx:harness ──► /opsx:archive
+                    │                  │                  │
+              validates          runs project        prompts to sync
+              implementation     delegates           if needed
 ```
 
 #### Verify: Check Your Work
@@ -275,6 +275,32 @@ AI:  Verifying add-auth...
 | Coherence | Design decisions reflected in code, patterns consistent |
 
 Verify won't block archive, but it surfaces issues you might want to address first.
+
+#### Harness: Run Project Checks
+
+`/opsx:harness` runs project-local verification delegates after semantic verification:
+
+```text
+You: /opsx:harness
+
+AI:  Running harness for add-auth...
+
+     Delegates:
+     ✓ ct-linter found
+     ✓ ct-harness found
+
+     ct-linter:
+     ✓ custom lint passed
+     ✓ PMD completed
+
+     ct-harness:
+     ✓ incremental build passed
+     ✓ JUnit tests passed
+
+     Ready for /opsx:archive.
+```
+
+Harness delegates are project-local skills. Missing delegates are skipped and reported. Delegate troubleshooting, cleanup, and blocker reporting remain owned by the delegate skill.
 
 #### Archive: Finalize the Change
 
@@ -400,7 +426,7 @@ Exploration clarifies thinking before you create artifacts.
 
 ### Verify Before Archiving
 
-Use `/opsx:verify` to check implementation matches artifacts:
+Use `/opsx:verify` to check implementation matches artifacts, then `/opsx:harness` to run project-local checks:
 
 ```text
 You: /opsx:verify
@@ -441,6 +467,7 @@ For full command details and options, see [Commands](commands.md).
 | `/opsx:ff` | Create all planning artifacts | Expanded mode, clear scope |
 | `/opsx:apply` | Implement tasks | Ready to write code |
 | `/opsx:verify` | Validate implementation | Expanded mode, before archiving |
+| `/opsx:harness` | Run project-local harness delegates | Expanded mode, after verification |
 | `/opsx:sync` | Merge delta specs | Expanded mode, optional |
 | `/opsx:archive` | Complete the change | All work finished |
 | `/opsx:bulk-archive` | Archive multiple changes | Expanded mode, parallel work |

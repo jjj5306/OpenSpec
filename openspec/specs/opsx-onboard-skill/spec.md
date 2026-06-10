@@ -144,7 +144,7 @@ The skill SHALL conclude with a recap and command reference.
 - **WHEN** onboarding is complete
 - **THEN** agent summarizes the workflow phases completed
 - **AND** emphasizes this rhythm works for any size change
-- **AND** provides command reference table (/opsx:explore, /opsx:new, /opsx:ff, /opsx:continue, /opsx:apply, /opsx:verify, /opsx:archive)
+- **AND** provides command reference table (/opsx:explore, /opsx:new, /opsx:ff, /opsx:continue, /opsx:apply, /opsx:verify, /opsx:harness, /opsx:archive)
 - **AND** suggests next actions (try /opsx:new or /opsx:ff on something)
 
 ### Requirement: Graceful Exit Handling
